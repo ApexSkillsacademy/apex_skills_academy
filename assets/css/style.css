@@ -254,3 +254,13 @@ footer li a:hover{color:var(--gold2)}
 @media(max-width:980px){.set-grid{grid-template-columns:1fr}.set-sticky{position:static}}
 .form input.range{padding:0;height:28px;background:transparent;border:0;accent-color:var(--gold);cursor:pointer}
 .form label b[data-bv]{color:var(--gold2)}
+/* Built-in Apex mark */
+.logo.peak{box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.logo.peak svg{display:block}
+.form select{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;outline:0}
+.cert .logo-c:has(.pk){top:44px;left:48px}
+.cert .logo-c .pk{display:flex;flex-direction:column;align-items:center;gap:3px;width:170px}
+.cert .logo-c .pk svg{display:block}
+.cert .logo-c .pkt{text-align:center;font-family:Inter,Arial,Helvetica,sans-serif}
+.cert .logo-c .pkb{font-weight:800;font-size:40px;line-height:.95;letter-spacing:2px;color:var(--pu)}
+.cert .logo-c .pks{font-weight:700;font-size:11px;letter-spacing:2.6px;color:#A97C22;margin-top:4px;white-space:nowrap}
