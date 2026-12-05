@@ -44,9 +44,33 @@
   };
   const verifyUrl = (id) => baseUrl() + "verify.html?id=" + encodeURIComponent(id);
 
-  const logoBox = () => C.logoImage
-    ? `<div class="logo img"><img src="${esc(C.logoImage)}" alt=""></div>`
-    : `<div class="logo">${esc(C.logoMark)}</div>`;
+  // Logo style: "peak" (built-in Apex mark, follows the theme colour) | "image" (uploaded) | "letter"
+  const logoStyle = () => C.logoStyle || (C.logoImage ? "image" : "peak");
+  const themeHex = () => /^#[0-9a-f]{6}$/i.test(C.themeColor || "") ? C.themeColor : "#4b2a7b";
+  const GOLD = "#E5B450";
+  const peakSVG = (w, fg, inner, star) => `<svg width="${w}" height="${w}" viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M60 6 L114 112 L88 112 L60 56 L32 112 L6 112 Z" fill="${fg}"/>
+      <path d="M60 70 L81 112 L69 112 L60 94 L51 112 L39 112 Z" fill="${inner}"/>
+      ${star ? `<path d="M92 10 L95 19 L104 22 L95 25 L92 34 L89 25 L80 22 L89 19 Z" fill="${inner}"/>` : ""}</svg>`;
+  // "APEX SKILLS ACADEMY" -> big "APEX" + small "SKILLS ACADEMY"
+  const brandParts = () => {
+    const w = String(C.orgShort || "").trim().split(/\s+/);
+    return { big: w[0] || "", small: w.slice(1).join(" ") };
+  };
+  const logoBox = () => {
+    const st = logoStyle();
+    if (st === "image" && C.logoImage) return `<div class="logo img"><img src="${esc(C.logoImage)}" alt=""></div>`;
+    if (st === "letter") return `<div class="logo">${esc(C.logoMark)}</div>`;
+    return `<div class="logo peak" style="background:${themeHex()}">${peakSVG(30, "#fff", GOLD, false)}</div>`;
+  };
+  const certLogo = () => {
+    const st = logoStyle();
+    if (st === "image" && C.logoImage) return `<img class="limg" src="${esc(C.logoImage)}" alt="">`;
+    if (st === "letter") return `<div class="mk"><div class="bars"><i></i><i></i><i></i></div><div class="ltr">${esc(C.logoMark)}</div></div><b>${esc(C.orgShort)}</b>`;
+    const b = brandParts();
+    return `<div class="pk">${peakSVG(72, "var(--pu)", GOLD, true)}
+      <div class="pkt"><div class="pkb">${esc(b.big)}</div>${b.small ? `<div class="pks">${esc(b.small)}</div>` : ""}</div></div>`;
+  };
   const mix = (hex, t, k) => {
     const n = parseInt(hex.slice(1), 16);
     return "#" + [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => Math.round(v + (t - v) * k).toString(16).padStart(2, "0")).join("");
@@ -113,13 +137,13 @@
     const th = /^#[0-9a-f]{6}$/i.test(C.themeColor || "") ? C.themeColor : "#4b2a7b";
     return `
     <div class="cert" style="--pu:${th};--pu2:${mix(th, 0, .22)};--pu3:${mix(th, 255, .3)}">
-      <div class="wm">${esc(C.orgShort || "")}</div>
+      <div class="wm">${esc(brandParts().big)}</div>
       <svg class="swoosh" viewBox="0 0 430 290" preserveAspectRatio="none">
         <defs><linearGradient id="swg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--pu2)"/><stop offset="1" style="stop-color:var(--pu3)"/></linearGradient></defs>
         <path d="M356,0 L426,0 C386,150 210,262 0,282 L0,268 C190,244 330,140 356,0 Z" fill="url(#swg)"/>
       </svg>
       <div class="b1"></div><div class="b2"></div>
-      <div class="logo-c">${C.logoImage ? `<img class="limg" src="${esc(C.logoImage)}" alt="">` : `<div class="mk"><div class="bars"><i></i><i></i><i></i></div><div class="ltr">${esc(C.logoMark)}</div></div><b>${esc(C.orgShort)}</b>`}</div>
+      <div class="logo-c">${certLogo()}</div>
       <div class="reg">Reg. No. : ${esc(c.regNo)}</div>
       <div class="photo" ${photo}>${c.photo ? "" : "PHOTO"}</div>
       <div class="body">

@@ -206,7 +206,7 @@
 
   /* ================= Company profile & certificate design ================= */
   const SKEY = "cv_settings_copy";
-  const SET_KEYS = ["orgName", "orgShort", "logoMark", "logoImage", "tagline", "cin", "website", "email", "phone",
+  const SET_KEYS = ["orgName", "orgShort", "logoStyle", "logoMark", "logoImage", "tagline", "cin", "website", "email", "phone",
     "address", "officeHours", "siteUrl", "themeColor", "certTitle", "certSubtitle", "certBody", "signatories", "approvals"];
   function pickSettings() {
     const o = {};
@@ -265,8 +265,9 @@
     const k = el.dataset.k;
     let v = CV.C[k] || "";
     if (k === "themeColor" && !/^#[0-9a-f]{6}$/i.test(v)) v = "#4b2a7b";
+    if (k === "logoStyle" && !v) v = CV.C.logoImage ? "image" : "peak";
     el.value = v;
-    el.oninput = () => { CV.C[k] = el.value; saveSet(); };
+    el.oninput = el.onchange = () => { CV.C[k] = el.value; saveSet(); };
   });
 
   // logo
@@ -276,7 +277,8 @@
   }
   $("logoFile").onchange = async (e) => {
     const f = e.target.files[0]; if (!f) return;
-    try { CV.C.logoImage = await imgToData(f, { maxW: 480, maxH: 320 }); logoUI(); saveSet(); toast("Logo updated"); }
+    try { CV.C.logoImage = await imgToData(f, { maxW: 480, maxH: 320 }); CV.C.logoStyle = "image";
+      document.querySelector('[data-k="logoStyle"]').value = "image"; logoUI(); saveSet(); toast("Logo updated"); }
     catch (err) { toast("Could not read that image"); }
     e.target.value = "";
   };
