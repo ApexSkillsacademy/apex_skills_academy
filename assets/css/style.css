@@ -100,40 +100,51 @@ svg.i{width:18px;height:18px;flex:none}
 /* ================= Certificate (A4 landscape 1123x794) ================= */
 .cert-frame{width:100%;position:relative;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .cert-scale{transform-origin:top left;position:absolute;top:0;left:0}
-.cert{width:1123px;height:794px;position:relative;background:#fffdf7;color:#1c2238;font-family:"Playfair Display",Georgia,"Times New Roman",serif;overflow:hidden}
-.cert .b1{position:absolute;inset:22px;border:3px solid #13204a}
-.cert .b2{position:absolute;inset:32px;border:1px solid #c9a24a}
-.cert .wm{position:absolute;inset:0;display:grid;place-items:center;font-size:420px;font-weight:900;color:rgba(19,32,74,.035);pointer-events:none}
-.cert .corner{position:absolute;width:260px;height:260px;top:-130px;left:-130px;transform:rotate(45deg);
-  background:linear-gradient(90deg,#13204a 0 60%,#c9a24a 60% 70%,transparent 70%)}
-.cert .corner.r{left:auto;top:auto;right:-130px;bottom:-130px;transform:rotate(225deg)}
-.cert .logo-c{position:absolute;top:62px;left:80px;display:flex;align-items:center;gap:10px;font-family:Inter,Arial,sans-serif}
-.cert .logo-c .logo{width:52px;height:52px;font-size:1.5rem;box-shadow:none}
-.cert .logo-c b{font-size:15px;letter-spacing:1px;color:#13204a}
-.cert .reg{position:absolute;top:66px;right:80px;font-family:Inter,Arial,sans-serif;font-size:12px;color:#4a5170;text-align:right}
-.cert .photo{position:absolute;top:96px;right:80px;width:96px;height:116px;border:3px solid #c9a24a;background:#eef0f6 center/cover;
-  display:grid;place-items:center;color:#8a90a8;font:600 11px Inter,Arial,sans-serif}
-.cert .body{position:absolute;left:0;right:0;top:96px;text-align:center;padding:0 200px}
-.cert h1{font-size:64px;color:#13204a;font-weight:700;letter-spacing:2px;line-height:1}
-.cert .of{display:flex;align-items:center;justify-content:center;gap:14px;font-size:17px;letter-spacing:6px;color:#9a7a2a;margin-top:8px;font-family:Inter,Arial,sans-serif;font-weight:600}
-.cert .of::before,.cert .of::after{content:"";width:90px;height:1px;background:#c9a24a}
-.cert .certify{margin-top:46px;font-size:18px;font-style:italic;color:#4a5170}
-.cert .name{font-size:44px;font-weight:700;color:#13204a;margin-top:8px;padding-bottom:6px;border-bottom:1.5px solid #c9a24a;display:inline-block;min-width:460px}
-.cert .parent{font-size:16px;color:#4a5170;margin-top:8px;font-family:Inter,Arial,sans-serif}
-.cert .txt{font-size:17px;color:#4a5170;margin-top:28px}
-.cert .course{font-size:32px;font-weight:700;color:#7a5a12;margin-top:10px}
-.cert .meta{display:flex;justify-content:center;gap:34px;margin-top:26px;font:500 13px Inter,Arial,sans-serif;color:#4a5170}
-.cert .meta b{color:#13204a}
-.cert .foot{position:absolute;left:80px;right:80px;bottom:62px;display:flex;align-items:flex-end;justify-content:space-between}
-.cert .sign{text-align:center;width:190px;font-family:Inter,Arial,sans-serif}
-.cert .sign .sl{border-top:1.2px solid #13204a;padding-top:6px;font-size:13px;font-weight:700;color:#13204a}
-.cert .sign small{display:block;font-size:11px;color:#6b7290}
-.cert .seal{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;text-align:center;
-  background:radial-gradient(circle,#f6d48a 0 52%,#c9a24a 53% 56%,#f6d48a 57% 64%,#b8902f 65% 100%);
-  color:#4a360a;font:800 11px/1.25 Inter,Arial,sans-serif;letter-spacing:1px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
-.cert .qr{background:#fff;padding:5px;border:1px solid #d7dbe8;width:92px;height:92px}
-.cert .qr img,.cert .qr canvas{width:80px!important;height:80px!important;display:block}
-.cert .verify-line{position:absolute;bottom:38px;left:0;right:0;text-align:center;font:11px Inter,Arial,sans-serif;color:#6b7290}
+.cert{--pu:#4b2a7b;--pu2:#3a2163;width:1123px;height:794px;position:relative;color:#1b1b24;overflow:hidden;
+  font-family:"Times New Roman",Times,serif;
+  background:radial-gradient(ellipse at 50% 45%,#ffffff 0,#f1f1f5 45%,#d9d9e2 100%)}
+.cert .b1{position:absolute;inset:14px;border:2px solid var(--pu)}
+.cert .b2{position:absolute;inset:21px;border:1px solid var(--pu)}
+.cert .swoosh{position:absolute;left:0;top:0;width:430px;height:290px}
+.cert .wm{position:absolute;left:0;right:0;top:330px;text-align:center;font:900 130px/1 Arial,Helvetica,sans-serif;letter-spacing:6px;color:rgba(75,42,123,.045);pointer-events:none;white-space:nowrap}
+.cert .logo-c{position:absolute;top:62px;left:62px;font-family:Arial,Helvetica,sans-serif;color:var(--pu)}
+.cert .logo-c .mk{display:flex;align-items:flex-end;gap:5px;height:74px}
+.cert .logo-c .bars{display:flex;gap:4px;align-items:flex-end;height:46px;margin-bottom:6px}
+.cert .logo-c .bars i{display:block;width:5px;background:var(--pu)}
+.cert .logo-c .bars i:nth-child(1){height:24px}.cert .logo-c .bars i:nth-child(2){height:34px}.cert .logo-c .bars i:nth-child(3){height:44px}
+.cert .logo-c .ltr{font:italic 900 84px/1 Arial,Helvetica,sans-serif;letter-spacing:-2px}
+.cert .logo-c b{display:block;margin-top:2px;font:italic 800 25px/1 Arial,Helvetica,sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.cert .logo-c img.limg{height:84px;max-width:230px;object-fit:contain;display:block}
+.cert .reg{position:absolute;top:224px;right:46px;font-size:17px;color:#222}
+.cert .photo{position:absolute;top:250px;right:52px;width:98px;height:126px;border:2px solid var(--pu);background:#eef0f6 center/cover;
+  display:grid;place-items:center;color:#8a90a8;font:600 11px Arial,sans-serif}
+.cert .body{position:absolute;left:190px;right:130px;top:50px;text-align:center}
+.cert h1{font:700 82px/1 "UnifrakturCook","Old English Text MT","Times New Roman",serif;color:var(--pu);letter-spacing:1px}
+.cert .of{display:flex;align-items:center;justify-content:center;gap:12px;font-size:27px;font-weight:700;color:#111;margin-top:4px;letter-spacing:.5px}
+.cert .of::before,.cert .of::after{content:"";width:120px;height:1.5px;background:#b3322f}
+.cert .certify{margin-top:14px;font-size:23px;color:#1b1b24}
+.cert .name{font-size:39px;font-weight:700;color:var(--pu2);margin-top:4px;padding:0 6px 1px;border-bottom:2px solid var(--pu2);display:inline-block;line-height:1.1}
+.cert .parent{font-size:22px;margin-top:10px;color:#2a2a35}
+.cert .on{font-size:23px;margin-top:6px}
+.cert .on-date{font-size:23px;margin-top:6px}
+.cert .txt{font-size:23px;margin-top:10px}
+.cert .course{font-size:37px;font-weight:700;color:var(--pu2);margin-top:6px;line-height:1.15}
+.cert .doi{position:absolute;left:118px;top:522px;font-size:21px;color:#222}
+.cert .doi span{color:var(--pu)}
+.cert .approvals{position:absolute;left:70px;top:574px;display:flex;align-items:center;gap:24px}
+.cert .approvals img{height:60px;width:auto;display:block}
+.cert .signs{position:absolute;left:340px;width:700px;top:552px;display:flex;justify-content:space-between}
+.cert .sign{width:220px;text-align:center}
+.cert .sign .sg{height:64px;display:flex;align-items:flex-end;justify-content:center}
+.cert .sign .sig{max-height:64px;max-width:150px;object-fit:contain;display:block;margin-bottom:-6px}
+.cert .sign .sl{font-size:23px;color:#1b1b24;line-height:1.1}
+.cert .sign small{display:block;font-size:21px;color:#1b1b24;margin-top:6px}
+.cert .org{position:absolute;left:0;right:0;top:688px;text-align:center;font:800 23px/1 Arial,Helvetica,sans-serif;color:var(--pu);text-transform:uppercase;letter-spacing:.3px}
+.cert .contact{position:absolute;left:0;right:0;top:722px;text-align:center;font:14.5px Arial,Helvetica,sans-serif;color:#1b1b24}
+.cert .contact span{margin:0 9px}
+.cert .qr{position:absolute;right:48px;bottom:34px;background:#fff;padding:3px;width:74px;height:74px}
+.cert .qr img,.cert .qr canvas{width:68px!important;height:68px!important;display:block}
+.cert .verify-line{position:absolute;bottom:32px;left:0;right:0;text-align:center;font-size:15px;color:#1b1b24}
 
 /* ================= Footer ================= */
 footer{background:#070b17;border-top:1px solid var(--line);padding:50px 0 20px;color:var(--muted);font-size:.92rem}
@@ -214,3 +225,30 @@ footer li a:hover{color:var(--gold2)}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 .print-area{display:none}
+
+/* ================= Logo image + admin settings ================= */
+.logo.img{background:none;box-shadow:none;padding:0;overflow:hidden}
+.logo.img img{width:100%;height:100%;object-fit:contain}
+.tabs2{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.tabs2 .tab{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:10px 16px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+.tabs2 .tab.on{color:#1a1405;background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:transparent}
+.set-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;align-items:start;margin-bottom:50px}
+.set-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.set-card h3{font-size:1.05rem;margin-bottom:14px}
+.set-card .note{color:var(--muted);font-size:.82rem;margin:-6px 0 12px}
+.set-sticky{position:sticky;top:16px}
+.set-sticky h3{margin-bottom:12px}
+.form input[type=color]{padding:3px;height:42px;cursor:pointer}
+.form input[type=file]{padding:8px;font-size:.8rem}
+.thumb{max-height:70px;max-width:200px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;margin-top:6px;align-self:flex-start}
+.sigrow{border-top:1px solid var(--line);padding:14px 0}
+.sigrow:first-of-type{border-top:0;padding-top:0}
+.sigrow .up,.aprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.sigprev{width:120px;height:56px;border-radius:8px;background:#fffdf7;display:grid;place-items:center;color:#8a90a8;font-size:.72rem;overflow:hidden}
+.sigprev img,.aprow img{max-width:100%;max-height:100%;object-fit:contain}
+.aprow{border-top:1px solid var(--line);padding:10px 0;margin:0}
+.aprow:first-child{border-top:0}
+.aprow .ap{width:56px;height:56px;border-radius:8px;background:#fffdf7;display:grid;place-items:center;padding:3px}
+.aprow input{flex:1;min-width:120px;background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 11px;outline:0}
+.chk{display:flex;gap:8px;align-items:center;font-size:.82rem;color:var(--muted);margin-top:12px}
+@media(max-width:980px){.set-grid{grid-template-columns:1fr}.set-sticky{position:static}}
