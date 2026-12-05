@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Admin – Certificates | {ORG}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <!-- PIN lock -->
+  <div class="wrap lock" id="lock">
+    <div class="logo" style="margin:0 auto;width:60px;height:60px">🔒</div>
+    <h2 style="margin-top:16px">Admin Access</h2>
+    <input type="password" id="pin" inputmode="numeric" maxlength="12" placeholder="••••">
+    <div class="err" id="pinErr"></div>
+    <button class="btn btn-gold" style="width:100%" id="unlock">Unlock</button>
+  </div>
+
+  <div class="wrap" id="app" hidden>
+    <div class="admin-top">
+      <h1>Certificate Register</h1>
+      <div class="actions">
+        <button class="btn btn-gold" id="addBtn">+ New Certificate</button>
+        <button class="btn btn-ghost" id="exportBtn">⬇ Export certificates.js</button>
+        <label class="btn btn-ghost" style="margin:0">⬆ Import CSV<input type="file" id="csvFile" accept=".csv" hidden></label>
+      </div>
+    </div>
+
+    <div class="notice" id="notice">
+      <span>⚠ You have changes that are not published yet. Click <b>Export certificates.js</b>, replace <b>data/certificates.js</b> in your project, and upload it.</span>
+      <button class="btn btn-red btn-sm" id="resetBtn">Discard changes</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><span>Total</span><b id="kTotal">0</b></div>
+      <div class="kpi"><span>Valid</span><b id="kValid" style="color:#4ade80">0</b></div>
+      <div class="kpi"><span>Expired</span><b id="kExp" style="color:#fbbf24">0</b></div>
+      <div class="kpi"><span>Revoked</span><b id="kRev" style="color:#f87171">0</b></div>
+    </div>
+
+    <div class="toolbar">
+      <input id="q" placeholder="Search name, ID, reg. no. or course…">
+      <select id="fStatus"><option value="">All statuses</option><option value="valid">Valid</option><option value="expired">Expired</option><option value="revoked">Revoked</option></select>
+      <a class="btn btn-ghost" href="assets/sample-import.csv" download>Sample CSV</a>
+    </div>
+
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>Verification ID</th><th>Reg. No.</th><th>Name</th><th>Course</th><th>Issued</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Add / edit -->
+  <div class="modal" id="modal">
+    <div class="box">
+      <h3 id="mTitle">New Certificate</h3>
+      <form class="form" id="form">
+        <label>Verification ID
+          <span class="idrow"><input name="id" required pattern="[0-9A-Za-z\-]{4,20}"><button type="button" class="btn btn-ghost btn-sm" id="genId">Generate</button></span>
+        </label>
+        <label>Registration No.<input name="regNo" required></label>
+        <label class="full">Student Name<input name="name" required></label>
+        <label class="full">Father's / Parent's Name (optional)<input name="parentName"></label>
+        <label class="full">Course<input name="course" required list="courseList"><datalist id="courseList"></datalist></label>
+        <label>Duration<input name="duration" placeholder="e.g. 40 Hours"></label>
+        <label>Grade<input name="grade" placeholder="e.g. A"></label>
+        <label>Completion Date<input type="date" name="completionDate"></label>
+        <label>Date of Issue<input type="date" name="issueDate" required></label>
+        <label>Valid Until (blank = no expiry)<input type="date" name="expiryDate"></label>
+        <label>Status<select name="status"><option value="valid">Valid</option><option value="revoked">Revoked</option></select></label>
+        <label class="full">Photo (optional, auto-resized)<input type="file" id="photo" accept="image/*"></label>
+      </form>
+      <div class="foot-btns">
+        <button class="btn btn-ghost" id="cancel">Cancel</button>
+        <button class="btn btn-gold" id="save">Save</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="data/certificates.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
