@@ -52,6 +52,13 @@
     return "#" + [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => Math.round(v + (t - v) * k).toString(16).padStart(2, "0")).join("");
   };
 
+  // Signature brightness (%) – 100 = original, lower = darker ink, higher = lighter
+  const sigBright = (p) => {
+    const v = parseInt(p && p.bright, 10);
+    return isNaN(v) ? 100 : Math.min(200, Math.max(20, v));
+  };
+  const sigFilter = (p) => sigBright(p) === 100 ? "" : `filter:brightness(${sigBright(p) / 100})`;
+
   function layout(active) {
     const header = `
       <div class="topbar"><div class="wrap">
@@ -100,7 +107,7 @@
 
   function certificateHTML(c) {
     const s = (C.signatories || []).slice(0, 3);
-    const sign = (p) => p ? `<div class="sign"><div class="sg">${p.image ? `<img class="sig" src="${esc(p.image)}" alt="">` : ""}</div><div class="sl">${esc(p.name)}</div><small>(${esc(p.title)})</small></div>` : "<div class='sign'></div>";
+    const sign = (p) => p ? `<div class="sign"><div class="sg">${p.image ? `<img class="sig" src="${esc(p.image)}" alt="" style="${sigFilter(p)}">` : ""}</div><div class="sl">${esc(p.name)}</div><small>(${esc(p.title)})</small></div>` : "<div class='sign'></div>";
     const photo = c.photo ? `style="background-image:url('${c.photo}')"` : "";
     const site = C.website || baseUrl().replace(/^https?:\/\//, "").replace(/\/+$/, "");
     const th = /^#[0-9a-f]{6}$/i.test(C.themeColor || "") ? C.themeColor : "#4b2a7b";
@@ -181,6 +188,6 @@
     clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200);
   }
 
-  window.CV = { C, ICON, esc, fmtDate, todayISO, statusOf, verifyUrl, baseUrl, layout,
+  window.CV = { C, ICON, esc, fmtDate, todayISO, statusOf, verifyUrl, baseUrl, layout, sigBright, sigFilter,
     certificateHTML, mountCertificate, printCertificate, drawQRs, toast };
 })();

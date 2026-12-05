@@ -24,7 +24,7 @@
     } else $("pinErr").textContent = "Wrong PIN";
   };
   $("unlock").onclick = unlock;
-  $("pin").onkeydown = (e) => e.key === "Enter" && unlock();
+  $("pin").addEventListener("keydown", (e) => { if (e.key === "Enter") unlock(); });
   try { if (sessionStorage.getItem("cv_admin")) { $("lock").hidden = true; $("app").hidden = false; } } catch (e) {}
 
   /* ---------- helpers ---------- */
@@ -108,7 +108,7 @@
   const closeModal = () => $("modal").classList.remove("show");
   $("addBtn").onclick = () => openModal(null);
   $("cancel").onclick = closeModal;
-  $("modal").onclick = (e) => e.target.id === "modal" && closeModal();
+  $("modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeModal(); });
   $("genId").onclick = () => form.elements.id.value = newId();
 
   // Resize photo to keep the data file small
@@ -217,7 +217,7 @@
   function settingsDirty() { return JSON.stringify(pickSettings()) !== pubSnap; }
   try { const w = store.get(SKEY); if (w) Object.assign(CV.C, JSON.parse(w)); } catch (e) {}
   CV.C.signatories = Array.isArray(CV.C.signatories) ? CV.C.signatories : [];
-  while (CV.C.signatories.length < 3) CV.C.signatories.push({ name: "", title: "", image: "" });
+  while (CV.C.signatories.length < 3) CV.C.signatories.push({ name: "", title: "", image: "", bright: 100 });
   CV.C.signatories = CV.C.signatories.slice(0, 3);
   CV.C.approvals = Array.isArray(CV.C.approvals) ? CV.C.approvals : [];
 
@@ -289,9 +289,11 @@
         <div class="form">
           <label>Name<input data-sig="${i}" data-f="name" value="${esc(p.name)}"></label>
           <label>Designation<input data-sig="${i}" data-f="title" value="${esc(p.title)}"></label>
+          <label class="full">Signature brightness: <b data-bv="${i}">${CV.sigBright(p)}%</b>
+            <input type="range" class="range" min="20" max="200" step="5" data-sig="${i}" data-f="bright" value="${CV.sigBright(p)}"></label>
         </div>
         <div class="up">
-          <div class="sigprev">${p.image ? `<img src="${esc(p.image)}" alt="">` : "No signature"}</div>
+          <div class="sigprev">${p.image ? `<img src="${esc(p.image)}" alt="" style="${CV.sigFilter(p)}" data-bimg="${i}">` : "No signature"}</div>
           <label class="btn btn-ghost btn-sm" style="margin:0">Upload signature / stamp<input type="file" accept="image/*" hidden data-sigfile="${i}"></label>
           ${p.image ? `<button type="button" class="btn btn-ghost btn-sm" data-sigclear="${i}">Remove</button>` : ""}
         </div>
@@ -299,7 +301,13 @@
   }
   $("sigList").oninput = (e) => {
     const t = e.target; if (t.dataset.sig === undefined) return;
-    CV.C.signatories[+t.dataset.sig][t.dataset.f] = t.value; saveSet();
+    const i = +t.dataset.sig, sg = CV.C.signatories[i];
+    if (t.dataset.f === "bright") {
+      sg.bright = +t.value;
+      const lbl = document.querySelector(`[data-bv="${i}"]`); if (lbl) lbl.textContent = sg.bright + "%";
+      const im = document.querySelector(`[data-bimg="${i}"]`); if (im) im.setAttribute("style", CV.sigFilter(sg));
+    } else sg[t.dataset.f] = t.value;
+    saveSet();
   };
   $("sigList").onchange = async (e) => {
     const t = e.target; if (t.dataset.sigfile === undefined) return;
