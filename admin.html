@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Admin – Certificates | {ORG}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <!-- PIN lock -->
+  <div class="wrap lock" id="lock">
+    <div class="logo" style="margin:0 auto;width:60px;height:60px">🔒</div>
+    <h2 style="margin-top:16px">Admin Access</h2>
+    <input type="password" id="pin" inputmode="numeric" maxlength="12" placeholder="••••">
+    <div class="err" id="pinErr"></div>
+    <button class="btn btn-gold" style="width:100%" id="unlock">Unlock</button>
+  </div>
+
+  <div class="wrap" id="app" hidden>
+    <div class="admin-top">
+      <h1>Certificate Register</h1>
+      <div class="actions">
+        <button class="btn btn-gold" id="addBtn">+ New Certificate</button>
+        <button class="btn btn-ghost" id="exportBtn">⬇ Export certificates.js</button>
+        <label class="btn btn-ghost" style="margin:0">⬆ Import CSV<input type="file" id="csvFile" accept=".csv" hidden></label>
+      </div>
+    </div>
+
+    <div class="notice" id="notice">
+      <span>⚠ You have changes that are not published yet. Click <b>Export certificates.js</b>, replace <b>data/certificates.js</b> in your project, and upload it.</span>
+      <button class="btn btn-red btn-sm" id="resetBtn">Discard changes</button>
+    </div>
+
+    <div class="tabs2">
+      <button class="tab on" data-tab="reg">Certificates</button>
+      <button class="tab" data-tab="set">Company Profile &amp; Certificate Design</button>
+    </div>
+
+    <div id="regPanel">
+    <div class="kpis">
+      <div class="kpi"><span>Total</span><b id="kTotal">0</b></div>
+      <div class="kpi"><span>Valid</span><b id="kValid" style="color:#4ade80">0</b></div>
+      <div class="kpi"><span>Expired</span><b id="kExp" style="color:#fbbf24">0</b></div>
+      <div class="kpi"><span>Revoked</span><b id="kRev" style="color:#f87171">0</b></div>
+    </div>
+
+    <div class="toolbar">
+      <input id="q" placeholder="Search name, ID, reg. no. or course…">
+      <select id="fStatus"><option value="">All statuses</option><option value="valid">Valid</option><option value="expired">Expired</option><option value="revoked">Revoked</option></select>
+      <a class="btn btn-ghost" href="assets/sample-import.csv" download>Sample CSV</a>
+    </div>
+
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>Verification ID</th><th>Reg. No.</th><th>Name</th><th>Course</th><th>Issued</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    </div>
+
+    <!-- Company profile & certificate design -->
+    <div id="setPanel" hidden>
+      <div class="set-grid">
+        <div>
+          <div class="set-card"><h3>Company profile</h3>
+            <div class="form">
+              <label class="full">Organization full name (printed on the certificate)<input data-k="orgName"></label>
+              <label>Brand name under the logo<input data-k="orgShort"></label>
+              <label>Logo letter (used when no logo image)<input data-k="logoMark" maxlength="2"></label>
+              <label class="full">Company logo image (PNG with transparent background works best)
+                <span class="idrow"><input type="file" id="logoFile" accept="image/*"><button type="button" class="btn btn-ghost btn-sm" id="logoClear">Remove</button></span>
+                <img id="logoPrev" class="thumb" alt="" hidden>
+              </label>
+              <label class="full">Tagline<input data-k="tagline"></label>
+              <label>CIN / Registration No.<input data-k="cin"></label>
+              <label>Website<input data-k="website" placeholder="www.example.com"></label>
+              <label>Email<input data-k="email"></label>
+              <label>Phone<input data-k="phone"></label>
+              <label class="full">Address<input data-k="address"></label>
+              <label>Office hours<input data-k="officeHours"></label>
+              <label>Live site address (used inside QR codes)<input data-k="siteUrl" placeholder="https://my-site.com"></label>
+            </div>
+          </div>
+          <div class="set-card"><h3>Authorised signatories</h3>
+            <div id="sigList"></div>
+            <label class="chk"><input type="checkbox" id="sigTransp" checked> Remove the white background from uploaded signatures</label>
+          </div>
+          <div class="set-card"><h3>Approval / accreditation logos</h3>
+            <p class="note">MSME, ISO, Skill India etc. – printed at the left of the signature row (max 5).</p>
+            <div id="apList"></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="apAdd" style="margin-top:10px">+ Add logo</button>
+            <input type="file" id="apFile" accept="image/*" hidden>
+          </div>
+          <div class="set-card"><h3>Certificate design</h3>
+            <div class="form">
+              <label>Theme colour<input type="color" data-k="themeColor"></label>
+              <label>Heading<input data-k="certTitle" placeholder="Certificate"></label>
+              <label>Sub-heading<input data-k="certSubtitle" placeholder="OF COMPLETION"></label>
+              <label class="full">Line above the course name<input data-k="certBody" placeholder="has successfully completed the Professional Certification Course"></label>
+            </div>
+          </div>
+        </div>
+        <div class="set-sticky">
+          <h3>Live preview</h3>
+          <div class="cert-frame" id="setFrame"></div>
+          <p class="note" style="margin-top:10px;color:var(--muted);font-size:.82rem">Preview shows your first certificate. Changes are saved in this browser – use <b>Export certificates.js</b> to publish them.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / edit -->
+  <div class="modal" id="modal">
+    <div class="box">
+      <h3 id="mTitle">New Certificate</h3>
+      <form class="form" id="form">
+        <label>Verification ID
+          <span class="idrow"><input name="id" required pattern="[0-9A-Za-z\-]{4,20}"><button type="button" class="btn btn-ghost btn-sm" id="genId">Generate</button></span>
+        </label>
+        <label>Registration No.<input name="regNo" required></label>
+        <label class="full">Student Name<input name="name" required></label>
+        <label class="full">Father's / Parent's Name (optional)<input name="parentName"></label>
+        <label class="full">Course<input name="course" required list="courseList"><datalist id="courseList"></datalist></label>
+        <label>Duration<input name="duration" placeholder="e.g. 40 Hours"></label>
+        <label>Grade<input name="grade" placeholder="e.g. A"></label>
+        <label>Completion Date<input type="date" name="completionDate"></label>
+        <label>Date of Issue<input type="date" name="issueDate" required></label>
+        <label>Valid Until (blank = no expiry)<input type="date" name="expiryDate"></label>
+        <label>Status<select name="status"><option value="valid">Valid</option><option value="revoked">Revoked</option></select></label>
+        <label class="full">Photo (optional, auto-resized)<input type="file" id="photo" accept="image/*"></label>
+      </form>
+      <div class="foot-btns">
+        <button class="btn btn-ghost" id="cancel">Cancel</button>
+        <button class="btn btn-gold" id="save">Save</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="data/certificates.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

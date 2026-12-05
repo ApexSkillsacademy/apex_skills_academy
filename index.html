@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{ORG} | Certificate Verification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Certificate <em>Verification</em></h1>
+      <p>Check whether a certificate was genuinely issued by us. Enter the Verification ID printed on the certificate, or scan its QR code.</p>
+      <form class="search" id="searchForm">
+        <input id="vid" inputmode="numeric" autocomplete="off" placeholder="Enter Verification ID (e.g. 4827163950)" required>
+        <button class="btn btn-gold" type="submit">Verify</button>
+      </form>
+      <div class="hint">Try a sample: <code data-id="4827163950">4827163950</code> · <code data-id="6602914483">6602914483</code></div>
+      <div class="crumb"><span>HOME</span><span>›</span><span>CERTIFICATE VERIFICATION</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <h2>How verification works</h2>
+      <p class="sub">Every certificate we issue carries a unique Verification ID and a QR code linked to our official register.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Find the ID</h3><p>The 10-digit Verification ID is printed at the bottom of the certificate.</p></div>
+        <div class="step"><div class="n">2</div><h3>Enter or scan</h3><p>Type the ID above, or scan the certificate's QR code with any phone camera.</p></div>
+        <div class="step"><div class="n">3</div><h3>Compare details</h3><p>Check that the name, course and dates match the certificate in front of you.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="data/certificates.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+  CV.layout("home");
+  const go = (id) => location.href = "verify.html?id=" + encodeURIComponent(id.trim());
+  document.getElementById("searchForm").onsubmit = (e) => { e.preventDefault(); go(document.getElementById("vid").value); };
+  document.querySelectorAll("[data-id]").forEach(el => el.onclick = () => go(el.dataset.id));
+</script>
+</body>
+</html>
