@@ -71,8 +71,12 @@
           <div class="set-card"><h3>Company profile</h3>
             <div class="form">
               <label class="full">Organization full name (printed on the certificate)<input data-k="orgName"></label>
-              <label>Brand name under the logo<input data-k="orgShort"></label>
-              <label>Logo letter (used when no logo image)<input data-k="logoMark" maxlength="2"></label>
+              <label>Brand name (e.g. APEX SKILLS ACADEMY – first word is shown big)<input data-k="orgShort"></label>
+              <label>Logo style<select data-k="logoStyle">
+                <option value="peak">Built-in Apex mark (matches theme colour)</option>
+                <option value="image">Uploaded logo image</option>
+                <option value="letter">Letter</option></select></label>
+              <label>Logo letter (for "Letter" style)<input data-k="logoMark" maxlength="2"></label>
               <label class="full">Company logo image (PNG with transparent background works best)
                 <span class="idrow"><input type="file" id="logoFile" accept="image/*"><button type="button" class="btn btn-ghost btn-sm" id="logoClear">Remove</button></span>
                 <img id="logoPrev" class="thumb" alt="" hidden>
