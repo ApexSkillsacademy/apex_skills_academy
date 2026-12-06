@@ -212,6 +212,65 @@
     clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200);
   }
 
-  window.CV = { C, ICON, esc, fmtDate, todayISO, statusOf, verifyUrl, baseUrl, layout, sigBright, sigFilter,
+  /* ================= Data source: Firebase (live) or data/certificates.js (file) ================= */
+  const FBC = window.FIREBASE_CONFIG || {};
+  let fdb = null, fauth = null;
+  if (FBC.apiKey && FBC.projectId && window.firebase) {
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(FBC);
+      fdb = firebase.firestore();
+      fauth = firebase.auth ? firebase.auth() : null;
+    } catch (e) { console.error("Firebase init failed", e); fdb = null; }
+  }
+  const okId = (id) => /^[0-9A-Za-z\-]{1,40}$/.test(String(id || ""));
+  const certCol = () => fdb.collection("certificates");
+  const setDoc = () => fdb.collection("site").doc("settings");
+  const clean = (o) => JSON.parse(JSON.stringify(o, (k, v) => v === undefined ? "" : v));
+
+  const data = {
+    mode: fdb ? "firebase" : "file",
+    auth: fauth,
+    settingsInDB: false,
+    async getCert(id) {
+      id = String(id || "").trim();
+      if (!fdb) return (window.CERTIFICATES || []).find(c => String(c.id) === id) || null;
+      if (!okId(id)) return null;
+      const d = await certCol().doc(id).get();
+      return d.exists ? d.data() : null;
+    },
+    async listCerts() {
+      const q = await certCol().get();
+      return q.docs.map(d => d.data());
+    },
+    saveCert(rec, oldId) {
+      const b = fdb.batch();
+      if (oldId && oldId !== rec.id) b.delete(certCol().doc(oldId));
+      b.set(certCol().doc(rec.id), clean(rec));
+      return b.commit();
+    },
+    async saveMany(recs) {
+      for (let i = 0; i < recs.length; i += 400) {
+        const b = fdb.batch();
+        recs.slice(i, i + 400).forEach(r => b.set(certCol().doc(r.id), clean(r)));
+        await b.commit();
+      }
+    },
+    deleteCert(id) { return certCol().doc(id).delete(); },
+    saveSettings(o) { return setDoc().set(clean(o)); }
+  };
+
+  // Load the live company profile before the page draws its header/footer
+  let readyP = null;
+  function ready() {
+    if (readyP) return readyP;
+    if (!fdb) return (readyP = Promise.resolve());
+    const load = setDoc().get().then(s => {
+      if (s.exists) { Object.assign(C, s.data()); data.settingsInDB = true; }
+    }).catch(e => console.warn("Could not load settings", e));
+    const timeout = new Promise(r => setTimeout(r, 8000));
+    return (readyP = Promise.race([load, timeout]));
+  }
+
+  window.CV = { data, ready, okId, C, ICON, esc, fmtDate, todayISO, statusOf, verifyUrl, baseUrl, layout, sigBright, sigFilter,
     certificateHTML, mountCertificate, printCertificate, drawQRs, toast };
 })();
