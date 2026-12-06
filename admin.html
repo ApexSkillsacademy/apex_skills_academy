@@ -17,7 +17,8 @@
   <div class="wrap lock" id="lock">
     <div class="logo" style="margin:0 auto;width:60px;height:60px">🔒</div>
     <h2 style="margin-top:16px">Admin Access</h2>
-    <input type="password" id="pin" inputmode="numeric" maxlength="12" placeholder="••••">
+    <input type="email" id="email" placeholder="Admin email" autocomplete="username" hidden>
+    <input type="password" id="pin" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="current-password">
     <div class="err" id="pinErr"></div>
     <button class="btn btn-gold" style="width:100%" id="unlock">Unlock</button>
   </div>
@@ -29,6 +30,7 @@
         <button class="btn btn-gold" id="addBtn">+ New Certificate</button>
         <button class="btn btn-ghost" id="exportBtn">⬇ Export certificates.js</button>
         <label class="btn btn-ghost" style="margin:0">⬆ Import CSV<input type="file" id="csvFile" accept=".csv" hidden></label>
+        <button class="btn btn-ghost" id="logoutBtn" hidden>Log out</button>
       </div>
     </div>
 
@@ -36,6 +38,12 @@
       <span>⚠ You have changes that are not published yet. Click <b>Export certificates.js</b>, replace <b>data/certificates.js</b> in your project, and upload it.</span>
       <button class="btn btn-red btn-sm" id="resetBtn">Discard changes</button>
     </div>
+
+    <div class="notice migrate" id="migrate">
+      <span>☁ This browser has <b id="migN">0</b> certificate(s) and a company profile that are not in the online database yet.</span>
+      <button class="btn btn-gold btn-sm" id="migrateBtn">Move them online now</button>
+    </div>
+    <div class="livebar" id="livebar" hidden>● Live – every change is saved online and shows on the website immediately. <span id="saveState"></span></div>
 
     <div class="tabs2">
       <button class="tab on" data-tab="reg">Certificates</button>
@@ -113,7 +121,7 @@
         <div class="set-sticky">
           <h3>Live preview</h3>
           <div class="cert-frame" id="setFrame"></div>
-          <p class="note" style="margin-top:10px;color:var(--muted);font-size:.82rem">Preview shows your first certificate. Changes are saved in this browser – use <b>Export certificates.js</b> to publish them.</p>
+          <p class="note" style="margin-top:10px;color:var(--muted);font-size:.82rem">Preview shows your first certificate. <span id="setHelp">Changes are saved in this browser – use <b>Export certificates.js</b> to publish them.</span></p>
         </div>
       </div>
     </div>
@@ -150,7 +158,11 @@
 <div id="site-footer"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="assets/js/config.js"></script>
+<script src="assets/js/firebase-config.js"></script>
 <script src="data/certificates.js"></script>
 <script src="assets/js/common.js"></script>
 <script src="assets/js/admin.js"></script>

@@ -29,11 +29,14 @@
 <div id="site-footer"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="assets/js/config.js"></script>
+<script src="assets/js/firebase-config.js"></script>
 <script src="data/certificates.js"></script>
 <script src="assets/js/common.js"></script>
 <script>
-(function () {
+CV.ready().then(async function () {
   CV.layout("verify");
   const { ICON, esc, fmtDate, statusOf } = CV;
   const box = document.getElementById("result");
@@ -48,7 +51,15 @@
   if (!id) { input.focus(); return; }
   input.value = id;
 
-  const cert = (window.CERTIFICATES || []).find(c => String(c.id) === id);
+  box.innerHTML = `<div class="not-found"><p class="lead" style="color:var(--muted)">Checking the register…</p></div>`;
+  let cert = null;
+  try { cert = await CV.data.getCert(id); }
+  catch (e) {
+    console.error(e);
+    box.innerHTML = `<div class="not-found"><div class="x">!</div><h2 style="font-size:1.6rem">Could not reach the register</h2>
+      <p class="lead" style="color:var(--muted);margin-top:10px">Please check your internet connection and try again.</p></div>`;
+    return;
+  }
   const st = statusOf(cert);
 
   if (st === "missing") {
@@ -112,7 +123,7 @@
   document.getElementById("share").onclick = () => {
     navigator.clipboard?.writeText(CV.verifyUrl(cert.id)).then(() => CV.toast("Verification link copied"));
   };
-})();
+});
 </script>
 </body>
 </html>

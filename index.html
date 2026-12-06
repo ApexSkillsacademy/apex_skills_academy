@@ -20,7 +20,6 @@
         <input id="vid" inputmode="numeric" autocomplete="off" placeholder="Enter Verification ID (e.g. 4827163950)" required>
         <button class="btn btn-gold" type="submit">Verify</button>
       </form>
-      <div class="hint">Try a sample: <code data-id="4827163950">4827163950</code> · <code data-id="6602914483">6602914483</code></div>
       <div class="crumb"><span>HOME</span><span>›</span><span>CERTIFICATE VERIFICATION</span></div>
     </div>
   </section>
@@ -40,14 +39,16 @@
 
 <div id="site-footer"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="assets/js/config.js"></script>
+<script src="assets/js/firebase-config.js"></script>
 <script src="data/certificates.js"></script>
 <script src="assets/js/common.js"></script>
 <script>
-  CV.layout("home");
+  CV.ready().then(() => CV.layout("home"));
   const go = (id) => location.href = "verify.html?id=" + encodeURIComponent(id.trim());
   document.getElementById("searchForm").onsubmit = (e) => { e.preventDefault(); go(document.getElementById("vid").value); };
-  document.querySelectorAll("[data-id]").forEach(el => el.onclick = () => go(el.dataset.id));
 </script>
 </body>
 </html>
