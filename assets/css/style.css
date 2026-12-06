@@ -264,3 +264,9 @@ footer li a:hover{color:var(--gold2)}
 .cert .logo-c .pkt{text-align:center;font-family:Inter,Arial,Helvetica,sans-serif}
 .cert .logo-c .pkb{font-weight:800;font-size:40px;line-height:.95;letter-spacing:2px;color:var(--pu)}
 .cert .logo-c .pks{font-weight:700;font-size:11px;letter-spacing:2.6px;color:#A97C22;margin-top:4px;white-space:nowrap}
+/* Firebase / live mode */
+.lock input[type=email]{letter-spacing:0;font-size:1rem;margin-bottom:0}
+.lock input.pw{letter-spacing:2px;font-size:1.05rem}
+.notice.migrate{background:rgba(45,212,191,.1);border-color:rgba(45,212,191,.4);color:#99f6e4}
+.livebar{color:#4ade80;font-size:.85rem;font-weight:600;margin:-4px 0 14px}
+.livebar span{color:var(--muted);font-weight:500;margin-left:8px}
